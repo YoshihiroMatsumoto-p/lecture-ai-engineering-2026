@@ -1,0 +1,21 @@
+$ uv run python -m app.mcp_agent --trace "第2回のクイズを1問作って"
+
+[server] glossary: コマンドで起動（uv run python -m app.mcp_server）
+[server] fetch: コマンドで起動（uvx mcp-server-fetch==2026.11.11 --no-readability-js）
+[server] aws: URL に接続（https://knowledge-mcp.global.api.aws）
+[model] gpt-4.1-mini-2025-04-14
+[tools] MCP サーバー（app/mcp_servers.json）
+第2回の確認問題です。
+
+「QLoRA」とは何ですか？
+
+この問題の考え方のヒントは、第2回で扱うモデルのメモリ節約技術と、その技術を使って小さいGPUで大きなモデルを学習する方法に注目すると良いでしょう。
+
+（答えは「ベースモデルの重みを4ビットなどに量子化してメモリを節約し、LoRAで学習する手法で、大きなモデルを小さなGPUで扱える」という内容です。）
+
+関係回: 第2回
+
+--- trace ---
+[tool call]   glossary_make_quiz({"lecture":2})
+[tool return] glossary_make_quiz -> {"lecture": 2, "term": "QLoRA", "question": "「QLoRA」とは何ですか？", "answer": "ベースモデルの重みを4ビットなどに量子化してメモリを節約したうえで、LoRAで学習する手法。よ…
+[usage] 入力 4,786 tokens / 出力 153 tokens / モデル応答 2 回

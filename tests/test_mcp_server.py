@@ -7,7 +7,7 @@ app/mcp_servers.json の glossary サーバーを実際に起動し（stdio）�
 import json
 
 import pytest
-from pydantic_ai.messages import ToolCallPart, ToolReturnPart
+from pydantic_ai.messages import RetryPromptPart, ToolCallPart, ToolReturnPart
 from pydantic_ai.models.test import TestModel
 
 from app.mcp_agent import (
@@ -15,6 +15,7 @@ from app.mcp_agent import (
     ConfigError,
     build_mcp_agent,
     describe_servers,
+    print_trace,
     read_config,
 )
 
@@ -53,6 +54,35 @@ def test_glossary_result_comes_back_through_mcp(tmp_path):
     assert returns and returns[0].tool_name == GLOSSARY_TOOL
     assert str(returns[0].content).strip()  # 検索結果（または「見つかりませんでした」）が戻っている
     assert result.output
+
+
+@pytest.mark.parametrize("lecture", [2, 5, 99])
+def test_quiz_result_reaches_model_through_mcp(tmp_path, monkeypatch, capfd, lecture):
+    """出題と範囲外の案内が、例外ではなく MCP の戻り値としてモデルに届く。"""
+    tool_name = "glossary_make_quiz"
+    model = TestModel(call_tools=[tool_name])
+    monkeypatch.setattr(model, "gen_tool_args", lambda tool: {"lecture": lecture})
+    result = build_mcp_agent(_glossary_only_config(tmp_path)).run_sync(
+        f"第{lecture}回のクイズを作って", model=model
+    )
+
+    calls = _parts(result, ToolCallPart)
+    assert len(calls) == 1 and calls[0].tool_name == tool_name
+    assert calls[0].args_as_dict() == {"lecture": lecture}
+    returns = _parts(result, ToolReturnPart)
+    assert len(returns) == 1 and returns[0].tool_name == tool_name
+    content = str(returns[0].content)
+    if lecture == 2:
+        assert '"lecture": 2' in content
+        assert '"question"' in content and '"answer"' in content
+    else:
+        assert f"第{lecture}回の用語は用語集にありません" in content
+        assert "第1回、第2回、第3回、第4回、第6回から回を指定してください" in content
+    assert not _parts(result, RetryPromptPart)
+    print_trace(result)
+    trace = capfd.readouterr().out
+    assert f"[tool return] {tool_name}" in trace
+    assert "[tool error]" not in trace
 
 
 def test_describe_servers_tells_command_from_url(tmp_path):
