@@ -21,11 +21,11 @@ from pydantic_ai import Agent
 from pydantic_ai.exceptions import AgentRunError, ModelHTTPError, UserError
 from pydantic_ai.mcp import MCPToolset, StdioTransport
 from pydantic_ai.messages import RetryPromptPart, ToolCallPart, ToolReturnPart
-from pydantic_ai.models.google import GoogleModel
+from pydantic_ai.models.openai import OpenAIResponsesModel
 from pydantic_ai.models.test import TestModel
-from pydantic_ai.providers.google import GoogleProvider
+from pydantic_ai.providers.openai import OpenAIProvider
 
-from app.config import MODEL, api_error_message, get_api_key
+from app.config import OPENAI_MODEL as MODEL, api_error_message, get_openai_api_key
 
 # 用語集サーバー（app/mcp_server.py）のツールを中心にした指示文。
 # 最後の 1 行は、設定ファイルに足したほかのサーバーのツールも使えるようにするためのもの
@@ -100,8 +100,8 @@ def build_mcp_agent(config_path: Path = MCP_CONFIG) -> Agent:
     return Agent(instructions=INSTRUCTIONS, toolsets=load_mcp_servers(config_path))
 
 
-def build_model() -> GoogleModel:
-    return GoogleModel(MODEL, provider=GoogleProvider(api_key=get_api_key()))
+def build_model() -> OpenAIResponsesModel:
+    return OpenAIResponsesModel(MODEL, provider=OpenAIProvider(api_key=get_openai_api_key()))
 
 
 def print_tools(target: Agent) -> None:
