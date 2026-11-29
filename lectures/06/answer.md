@@ -14,7 +14,9 @@
 
 <!-- 基礎・実装・発展のどれか1つに取り組めば完了です。 -->
 
-- 取り組んだレベル：基礎 / 実装 / 発展
-- やったこと：
-- 結果：
-- 気づき・疑問：
+- 取り組んだレベル：実装
+- やったこと：`make_quiz`をMCPで公開し、存在しない回には利用可能な回を`return`で案内するようにした。
+- 結果：OpenAIで第2回の出題と、第99回の`[tool return]`を確認。一時サーバーで`raise ValueError`と比較すると、`[tool error]`には`Error executing tool make_quiz`だけが届いた。
+- 気づき・疑問：例外では詳しい案内が届かない場合がある。また、モデルが候補を「第1回〜第6回」と言い換え、未登録の第5回も含めたため、ツールの結果と最終回答の両方を確認したい。
+
+確認ログ：[通常の出題](results/quiz_valid.txt)／[範囲外のreturn](results/quiz_invalid_return.txt)／[例外との比較](results/quiz_invalid_raise.txt)
