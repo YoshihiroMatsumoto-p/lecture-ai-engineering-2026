@@ -32,7 +32,9 @@ OpenAI（gpt-4.1-mini-2025-04-14）で再実行した結果。
 
 - 取り組んだレベル：実装
 - やったこと：`make_quiz`をMCPで公開し、存在しない回には利用可能な回を`return`で案内するようにした。
-- 結果：OpenAIで第2回の出題と、第99回の`[tool return]`を確認。一時サーバーで`raise ValueError`と比較すると、`[tool error]`には`Error executing tool make_quiz`だけが届いた。
-- 気づき・疑問：例外では詳しい案内が届かない場合がある。また、モデルが候補を「第1回〜第6回」と言い換え、未登録の第5回も含めたため、ツールの結果と最終回答の両方を確認したい。
+- 結果：12月7日にOpenAIで第2回の出題と、第99回への案内を再確認。今回は候補の第1・2・3・4・6回が最終回答にも正しく伝わった。テスト82件成功。
+- 気づき・疑問：以前の`raise ValueError`との比較では、モデルに詳しい案内が届かなかった。`return`でも言い換えが起こるため、ツール出力と最終回答を両方確認したい。
 
-確認ログ：[通常の出題](results/quiz_valid.txt)／[範囲外のreturn](results/quiz_invalid_return.txt)／[例外との比較](results/quiz_invalid_raise.txt)
+確認ログ：[通常の出題（12月7日）](results/quiz_valid_20261207.txt)／[範囲外のreturn（12月7日）](results/quiz_invalid_return_20261207.txt)／[以前の例外との比較](results/quiz_invalid_raise.txt)
+
+やり直し用：`lec06-redo-start`に宿題実装前の状態（演習の記録あり）を保存。作業ツリーがクリーンな状態で`git switch -c lec06-practice-again lec06-redo-start`を実行すると、別ブランチで復習できる。
