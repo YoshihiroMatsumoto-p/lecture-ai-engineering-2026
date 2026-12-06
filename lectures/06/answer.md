@@ -2,13 +2,29 @@
 
 ## 演習
 
-<!-- [tool call] の行は、表示された行をそのまま貼り付けてください。終わらなかった STEP は、空欄のままでかまいません。 -->
+OpenAI（gpt-4.1-mini-2025-04-14）で再実行した結果。
 
-- STEP 1 のツールの名前：
+- STEP 1 のツールの名前：直接登録は`search_materials`、`search_glossary`、`get_lecture_summary`、`make_quiz`、`save_learning_log`。用語集MCPは`glossary_search_glossary`（fetch・AWS追加後は計7個）。
 - STEP 2 の [tool call]：
+
+```text
+[tool call]   glossary_search_glossary({"query":"3レベル"})
+```
+
 - STEP 3 の [tool call]：
+
+```text
+[tool call]   fetch_fetch({"url":"https://modelcontextprotocol.io/","max_length":600})
+[tool call]   fetch_fetch({"url":"https://modelcontextprotocol.io/","start_index":600,"max_length":300})
+```
+
 - STEP 4 の [tool call]：
-- 気づき・疑問：
+
+```text
+[tool call]   aws_aws___search_documentation({"search_phrase":"Amazon S3 versioning","limit":1,"topics":["reference_documentation"]})
+```
+
+- 気づき・疑問：①と②は、講義資料にあるstdio方式、③はhttp方式。
 
 ## 宿題
 
