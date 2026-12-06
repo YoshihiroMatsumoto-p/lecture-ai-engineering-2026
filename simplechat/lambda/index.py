@@ -192,7 +192,7 @@ def lambda_handler(event, context):
         request_payload = {
             "messages": bedrock_messages,
             "inferenceConfig": {
-                "maxTokens": 512,
+                "maxTokens": 128,  # 第7回宿題: 出力上限を下げ、長さと打ち切りの違いを比較する
                 "stopSequences": [],
                 "temperature": 0.7,
                 "topP": 0.9

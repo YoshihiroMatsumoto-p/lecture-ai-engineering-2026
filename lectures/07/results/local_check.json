@@ -1,0 +1,30 @@
+{
+  "checked_on": "2026-12-07",
+  "mode": "ローカル検証。Bedrock通信はスタブで置換。AWS・LLMは呼び出していません。",
+  "question_for_future_aws_comparison": "CloudFront、S3、Cognito、API Gateway、Lambda、Bedrockの役割と処理の流れを、具体例を交えて詳しく説明してください。",
+  "results": [
+    {
+      "stage": "before",
+      "source_sha256": "4f136b2f11669e35e796bb2c78679ea79c6af430e695d7358d8303a24ca029b7",
+      "maxTokens": 512,
+      "statusCode": 200,
+      "message_and_history_preserved": true
+    },
+    {
+      "stage": "after",
+      "source_sha256": "e2698de7d0c4de3cccaa3f9ee41b774eb3041013d5ce986574f01c3d047835f9",
+      "maxTokens": 128,
+      "statusCode": 200,
+      "message_and_history_preserved": true
+    },
+    {
+      "stage": "restored_source_in_memory",
+      "source_sha256": "4f136b2f11669e35e796bb2c78679ea79c6af430e695d7358d8303a24ca029b7",
+      "maxTokens": 512,
+      "statusCode": 200,
+      "message_and_history_preserved": true
+    }
+  ],
+  "only_payload_difference": "inferenceConfig.maxTokens: 512 -> 128",
+  "aws_plan_apply_and_actual_answers": "未実施（AWSアカウント利用待ち）"
+}
