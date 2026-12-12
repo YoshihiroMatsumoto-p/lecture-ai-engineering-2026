@@ -94,6 +94,8 @@ def make_quiz(lecture: int) -> str:
     # 1. load_glossary() から lecture が一致する用語を集める
     terms = [entry for entry in load_glossary() if entry["lecture"] == lecture]
     if not terms:
+        # raise を使うとエラーを発生させられる。
+        # raise ValueError(f"第{lecture}回の用語は用語集にありません。")
         return f"第{lecture}回の用語は用語集にありません。"
 
     # 2. 1つ選ぶ（random.choice）
