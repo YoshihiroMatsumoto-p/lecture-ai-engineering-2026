@@ -50,6 +50,8 @@ OpenAI（gpt-4.1-mini-2025-04-14）で再実行した結果。
 
 ## 宿題
 
+2026年12月12日、`lec06-retry`で復習した記録。
+
 - 取り組んだレベル：実装（基礎のツール追加も実施）
 - やったこと：`get_lecture_summary`と`make_quiz`をMCPで公開し、存在しない回を指定したときの`return`と`raise ValueError`の違いを確認した。
 - 結果：`return`では「第99回の用語は用語集にありません。」がLLMに渡った。`raise ValueError`では、traceに`Error executing tool make_quiz`と表示された。
@@ -129,3 +131,16 @@ url = "https://knowledge-mcp.global.api.aws"
 `cwd`は、今回の`uv run python -m app.mcp_server`を**どのプロジェクトで実行するか**を決めるために大切です。設定後は`codex mcp list`で登録内容を確認できます。[設定項目・確認コマンド](https://learn.chatgpt.com/docs/extend/mcp?surface=cli#configure-with-configtoml)
 
 発展の記録には、この4項目の比較と、**調査日（今回なら2026年12月12日）・参照した公式URL**を書けば、課題の要点を押さえられます。
+
+### 以前の提出記録（2026年12月7日）
+
+PR用ブランチでは、既存の「利用可能な回を案内する処理」も保持している。
+
+- 取り組んだレベル：実装
+- やったこと：`make_quiz`をMCPで公開し、存在しない回には利用可能な回を`return`で案内するようにした。
+- 結果：12月7日にOpenAIで第2回の出題と、第99回への案内を再確認。今回は候補の第1・2・3・4・6回が最終回答にも正しく伝わった。テスト82件成功。
+- 気づき・疑問：以前の`raise ValueError`との比較では、モデルに詳しい案内が届かなかった。`return`でも言い換えが起こるため、ツール出力と最終回答を両方確認したい。
+
+確認ログ：[通常の出題（12月7日）](results/quiz_valid_20261207.txt)／[範囲外のreturn（12月7日）](results/quiz_invalid_return_20261207.txt)／[以前の例外との比較](results/quiz_invalid_raise.txt)
+
+やり直し用：`lec06-redo-start`に宿題実装前の状態（演習の記録あり）を保存。作業ツリーがクリーンな状態で`git switch -c lec06-practice-again lec06-redo-start`を実行すると、別ブランチで復習できる。

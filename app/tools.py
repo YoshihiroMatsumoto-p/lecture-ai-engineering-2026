@@ -90,13 +90,19 @@ def make_quiz(lecture: int) -> str:
     """指定した回の用語から1つ選び、確認問題と答えを返す。
 
     「第2回の確認問題を出して」のように、復習用の問題を求められたときに使う。
+    指定した回の用語がなければ、利用できる回を案内する。
     """
     # 1. load_glossary() から lecture が一致する用語を集める
-    terms = [entry for entry in load_glossary() if entry["lecture"] == lecture]
+    glossary = load_glossary()
+    terms = [entry for entry in glossary if entry["lecture"] == lecture]
     if not terms:
         # raise を使うとエラーを発生させられる。
         # raise ValueError(f"第{lecture}回の用語は用語集にありません。")
-        return f"第{lecture}回の用語は用語集にありません。"
+        available = sorted({entry["lecture"] for entry in glossary})
+        if not available:
+            return "用語集に用語が登録されていないため、クイズを作れません。"
+        choices = "、".join(f"第{number}回" for number in available)
+        return f"第{lecture}回の用語は用語集にありません。{choices}から回を指定してください。"
 
     # 2. 1つ選ぶ（random.choice）
     term = random.choice(terms)
