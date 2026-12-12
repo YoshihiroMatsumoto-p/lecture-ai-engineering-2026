@@ -29,6 +29,7 @@ server.tool()(tools.search_glossary)
 server.tool()(tools.make_quiz)
 
 # TODO(宿題・基礎): get_lecture_summary も公開しよう
+server.tool()(tools.get_lecture_summary)
 
 
 def main() -> None:

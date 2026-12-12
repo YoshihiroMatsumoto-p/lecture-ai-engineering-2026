@@ -96,6 +96,8 @@ def make_quiz(lecture: int) -> str:
     glossary = load_glossary()
     terms = [entry for entry in glossary if entry["lecture"] == lecture]
     if not terms:
+        # raise を使うとエラーを発生させられる。
+        # raise ValueError(f"第{lecture}回の用語は用語集にありません。")
         available = sorted({entry["lecture"] for entry in glossary})
         if not available:
             return "用語集に用語が登録されていないため、クイズを作れません。"
