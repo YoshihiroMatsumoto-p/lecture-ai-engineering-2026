@@ -1614,5 +1614,18 @@
         }
       ]
     }
-  ]
+  ],
+  "exercise_comparison": {
+    "step1_to_step2_changed_fingerprint_keys": [
+      "instructions_sha"
+    ],
+    "step1_equals_step3_fingerprint": true,
+    "step2_traces_checked": 3,
+    "step2_search_results_contained_page_numbers": true,
+    "step2_retrieved_page_counts": [
+      9,
+      13,
+      13
+    ]
+  }
 }
