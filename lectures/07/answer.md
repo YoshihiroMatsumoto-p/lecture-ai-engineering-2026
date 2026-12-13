@@ -21,6 +21,20 @@
 ```
 
 - 気づき・疑問：
+  - 今回の `simplechat` は、これまでの `app.agent` とは別アプリ。RAG・ツール選択・MCPは使わず、質問と会話履歴をLLMへ送って回答する。
+  - Bedrockは各種LLMをAPI経由で利用できるAWSサービス。今回はAmazon Nova Liteを使い、LambdaのPythonコードから呼び出す。
+  - 画面はS3に保存し、CloudFrontから配信する。質問は「ブラウザ → API Gateway → Lambda → Bedrock」の順に届く。
+  - AWSを操作するSSOログインと、アプリを使うCognitoのログインは別。未認証のAPI呼び出しで返る401は想定どおり。
+  - Terraformのコード（IaC）が環境を定義し、stateが定義と実際のクラウドリソースの対応・状態を記録する。stateは既定ではローカル保存だが、今回は環境の破棄による紛失を防ぎ、必要な利用者で共有できるよう、権限管理されたS3に保存する。
+  - `plan` で変更内容を確認し、`apply` でAWSへ反映する。Gitのcommit・pushだけではデプロイされない。CloudWatch Logsでモデル・トークン数・実行時間を確認し、費用の見積もりにも使う。
+  - 公開URLは `simplechat/terraform` で `terraform output -raw cloudfront_url` により確認する。ログインID・パスワードは1Passwordに保存。Macを終了してもAWSのリソースは残るため、使い終わったら教材の手順で片付ける。
+
+### 手元のメモ（原本）
+- bedrock: awsが提供するllmを使えるサービス
+- state: terraformで管理されたコード（IaC的な=デプロイ環境がコードで定義されたもの）と、クラウド上のリソースを紐づけるもの
+  - そのままいくと実行環境のローカルにあり、消えてしまうので、これを適切な場所、みんなが見える＆消えないところに置く
+- cloudfront_url = "https://d2hp28wf5t1npz.cloudfront.net"
+  - ID、パスワードは1パスワードに保存
 
 ## 宿題
 

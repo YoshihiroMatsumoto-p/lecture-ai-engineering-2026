@@ -1,5 +1,7 @@
 # 第7回 演習・宿題：チャットアプリを AWS にデプロイする
 
+> **Mac／Cursor向け補足（2026-12-13）**：今回は、このMacのCursorで `lec07-retry` ブランチを使います。「Mac／Cursor向け補足」と書いた箇所を優先してください。演習の STEP 1〜5 と宿題の基礎・実装は、必要なツールの導入後、基本的に教材どおりに進められます。
+
 ## この回のゴール
 
 Amazon Bedrock を使うチャットアプリを、Terraform で自分の AWS アカウントにデプロイします。できるようになることは 3 つです。
@@ -55,6 +57,37 @@ Amazon Bedrock を使うチャットアプリを、Terraform で自分の AWS �
 
 ### 準備：lec07 ブランチを作り、Codespace の環境を更新する（約5分）
 
+#### Mac／Cursor向け補足：今回はこちらの準備を行う
+
+Day7の開始前のコードを取り込んだ `lec07-retry` ブランチに切り替え済みです。下のCodespaces用の手順 1〜4（Sync fork、ブランチ作成、Rebuild）は省略し、Cursorのターミナルで必要なツールを導入します。Homebrewは導入済みです。
+
+```bash
+brew install awscli node
+brew tap hashicorp/tap
+brew install hashicorp/tap/terraform
+```
+
+導入済みならインストールは省略し、次の確認から進めます。
+
+```bash
+git branch --show-current
+aws --version
+terraform version
+node --version
+npm --version
+```
+
+- ブランチは `lec07-retry`、AWS CLIは `aws-cli/2...` と表示されることを確認します
+- 教材のバージョン条件はTerraformが `>= 1.10.0, < 2.0.0`、Node.jsが `^20.19.0 || >=22.12.0` です
+- `command not found` と出るツールがあれば、上のインストールを確認し、Cursorのターミナルを開き直します
+- AWS CLI・Terraform・npmはターミナルで直接実行します。既存のPython仮想環境を作り直す必要はありません
+
+確認できたら [STEP 1](#step-1aws-にログインし実行先を確かめる約3分) に進みます。
+
+導入手順の参照：[AWS CLIのHomebrew配布情報](https://formulae.brew.sh/formula/awscli)、[Node.jsのHomebrew配布情報](https://formulae.brew.sh/formula/node)、[Terraform公式](https://developer.hashicorp.com/terraform/tutorials/aws-get-started/install-cli)。
+
+#### Codespacesで行う場合の元の手順
+
 第7回の更新を自分の fork に取り込み、作業用の `lec07` ブランチを作ります。第7回では Terraform と AWS CLI を使うので、Codespace の環境（`.devcontainer/`）も更新します。
 
 1. 自分の fork のページで **Sync fork → Update branch** を押します（すでに最新の場合は、押すものはありません）
@@ -96,6 +129,8 @@ Sync fork で衝突の表示が出た場合も、こちらで始めます。「D
 - `-f` は、前に取得した `lec07-start` が手元にあっても、最新の位置に付け直すためのものです（教材を更新したときに、タグを付け直すことがあります）
 
 ### STEP 1：AWS にログインし、実行先を確かめる（約3分）
+
+> **Mac／Cursor向け補足**：以下の `--use-device-code` 付きのログイン手順は、Macでもそのまま使えます（[AWS公式](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sso.html)）。講座から配布されたAWSアカウントでログインしてください。今回の演習はAmazon Bedrockを使うため、これまでのOpenAI APIキーの設定とは別です。
 
 ゴール：自分用の AWS アカウントにログインし、どのアカウント・ロールで操作するかを確かめる
 
@@ -280,6 +315,8 @@ aws logs tail "/aws/lambda/$(terraform output -raw chat_lambda_function_name)" -
 
 ### STEP 6：記録して提出する（約2分）
 
+> **Mac／Cursor向け補足**：今回は `problem.md` の補足も変更に含まれます。手順 2 では `answer.md` とこのファイルの差分を確認し、補足も保存する場合は手順 3 の `git add` を `git add lectures/07/answer.md lectures/07/problem.md` に置き換えます。pushは **`git push -u origin lec07-retry`**、PRの比較元も **`lec07-retry`** にします。以降の宿題提出も同じブランチを使います。
+
 ゴール：結果を `answer.md` に書いて PR を出す
 
 1. `lectures/07/answer.md` を開き、「演習」欄に、STEP 3〜5 で確かめた plan・apply・`curl`・ログの結果を貼り付けます
@@ -299,6 +336,8 @@ git push -u origin lec07
 STEP 5 まで終わらなかった場合は、終わったところまでを書いて提出し、続きは同じブランチに push します。演習が終わったら、AWS のリソースは残したまま、[宿題](#宿題基礎から順に進める) に進みます。
 
 ### 片付け
+
+> **Mac／Cursor向け補足**：AWSの片付け（手順 1〜3）は同じです。手順 4 の「Stop Current Codespace」は不要です。Cursorを閉じたりMacを終了したりしてもAWS上のリソースは残るため、教材の削除手順を行います。
 
 宿題まで `answer.md` を書き終え、提出して、もう AWS を使わないと決めたときに行います。片付けたあとは、作ったアプリと state は元に戻せません（続けたくなったときは、STEP 2 からやり直します）。片付けの結果も `answer.md` の「片付け」欄に書いて push します。
 
@@ -331,6 +370,25 @@ cd ../..
 - 削除される数は、STEP 4 で作った数と同じです（`allowed_emails` にアドレスを 1 つ書いた場合は 36）。宿題でリソースを追加した場合は、それより多くなります。発展1で Secrets Manager にシークレットを保存した場合は、それも削除します（[発展1の手順 4](#gemini-api-に接続する手順)）
 
 ### Codespace を作り直したとき
+
+#### Mac／Cursor向け補足：Mac・Cursor・ターミナルを再起動したとき
+
+同じMac・同じrepoで再開する場合、ツールや `~/.aws/config` のSSO設定、`terraform.tfvars`、`backend.hcl` は残ります。再インストールや設定ファイルのコピーは不要です。特に `cp terraform.tfvars.example terraform.tfvars` は、入力済みの設定を上書きするため実行しません。
+
+STEP 3の初期化まで済んでいる場合は、repo内のターミナルで次を実行します。
+
+```bash
+export AWS_PROFILE=lecture-practical-ai-engineering
+export AWS_REGION=us-east-1
+aws sso login --use-device-code --profile "$AWS_PROFILE"
+aws sts get-caller-identity
+cd "$(git rev-parse --show-toplevel)/simplechat/terraform"
+terraform plan
+```
+
+実行先が自分の講座用アカウントであることを確認します。初回の準備途中なら、止まっていたSTEPから再開します。SSOの設定は残りますが、ログインには有効期限があり、`export` した値も新しいターミナルには引き継がれません。
+
+#### 新しいCodespace・別の環境で再開する場合の元の手順
 
 state は S3 にあるので、新しい Codespace からも作業を続けられます（片付けもできます）。リポジトリ直下で、次のコマンドを上から順に実行します。
 
@@ -367,6 +425,8 @@ terraform plan
 - 共有のロールが消えたあとは、自分のアカウントで Bedrock を使えない場合、質問すると 500 になります。この仕組みを前提にしたアプリを作らないでください
 
 ### うまくいかないとき
+
+> **Mac／Cursor向け補足**：下の `terraform: command not found` への対処は、Rebuildではなく「準備」のHomebrewでの導入・ターミナルの開き直しです。それ以外のAWS・Terraformのエラーは、下の表に沿って確認します。
 
 解決しないときは、チャットで、症状と表示されたメッセージを知らせてください。アカウント ID・トークン・パスワードは伏せます。
 
@@ -444,6 +504,8 @@ terraform apply day7.tfplan
 - `answer.md` に貼る plan の差分は、STEP 3 の手順 5 のコマンド（`terraform show -no-color day7.tfplan | sed ...`）の結果から取ります。apply のあとの `terraform plan` の画面の表示には、冒頭の読み込みの行にアカウント ID とメールアドレスが出ます
 
 ### 発展1の進め方：LLM の接続先を変える
+
+> **Mac／Cursor向け補足**：ここからのGeminiの例は、これまで使っているOpenAIに自動で読み替わるものではありません。OpenAIで発展1を行う場合は、APIの認証・送受信形式・Lambdaへのキーの渡し方をOpenAI向けに実装します。Macのキーチェーンに保存したキーはLambdaには自動で渡りません。演習・基礎・実装までなら、元のBedrockのまま進められます。
 
 `simplechat/lambda/index.py` の `invoke_bedrock(...)`（中で `bedrock_client.invoke_model(...)` を呼びます）が、LLM を呼び出している部分です。ここを書き換えて、接続先を変えます。Bedrock を呼ばなくなるので、[共有の Bedrock](#共有の-bedrock-について) への切り替えも使われなくなります。
 
