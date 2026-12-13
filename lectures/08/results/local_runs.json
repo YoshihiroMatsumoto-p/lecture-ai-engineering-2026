@@ -1,0 +1,1618 @@
+{
+  "measured_date": "2026-12-13",
+  "note": "Codexで実行し、MLflowから出力。cost_usdは生成APIの推定値で埋め込み分を含まない。",
+  "runs": [
+    {
+      "name": "Day8_STEP1_変更前",
+      "run_id": "3c03bab5e4a34913a88c5ccae5e34e92",
+      "gate": "pass",
+      "parameters": {
+        "model": "gpt-4.1-mini-2025-04-14",
+        "instructions_sha": "599a06f55743",
+        "tools_sha": "01fc603c5558",
+        "index_sha": "2b05f14d601f",
+        "embedding_model": "text-embedding-3-small (768次元)",
+        "rag_top_k": "5",
+        "eval_set": "data/eval/lec08_regression.jsonl v1",
+        "eval_set_sha": "c30b872a05e2",
+        "judge": "ルール判定（LLM 採点なし）",
+        "git_commit": "e89ef01",
+        "git_dirty": "False",
+        "repeat": "1",
+        "model_version": "gpt-4.1-mini-2025-04-14"
+      },
+      "metrics": {
+        "pass_rate": 1.0,
+        "citation_rate": 1.0,
+        "expected_lecture_rate": 1.0,
+        "search_error_rate": 0.0,
+        "requests_per_question": 2.0,
+        "searches_per_question": 1.0,
+        "latency_sec": 7.473333333333334,
+        "latency_sec_median": 7.25,
+        "latency_sec_max": 8.64,
+        "input_tokens": 17794.0,
+        "output_tokens": 844.0,
+        "cost_usd": 0.008468
+      },
+      "cases": [
+        {
+          "id": "lec01-5steps",
+          "checks": {
+            "citation": true,
+            "searched": true,
+            "no_search_error": true,
+            "expected_lecture": true
+          },
+          "passed": true,
+          "search_errors": [],
+          "retrieved": [
+            [
+              1,
+              33
+            ],
+            [
+              1,
+              34
+            ],
+            [
+              1,
+              35
+            ],
+            [
+              1,
+              51
+            ],
+            [
+              1,
+              52
+            ],
+            [
+              1,
+              53
+            ],
+            [
+              1,
+              54
+            ],
+            [
+              1,
+              55
+            ],
+            [
+              1,
+              56
+            ],
+            [
+              1,
+              57
+            ],
+            [
+              1,
+              68
+            ],
+            [
+              1,
+              69
+            ],
+            [
+              1,
+              70
+            ]
+          ],
+          "searches": 1,
+          "requests": 2,
+          "input_tokens": 6250,
+          "output_tokens": 283,
+          "cost_usd": 0.0029528,
+          "latency_sec": 8.64,
+          "model_version": "gpt-4.1-mini-2025-04-14"
+        },
+        {
+          "id": "lec02-lora",
+          "checks": {
+            "citation": true,
+            "searched": true,
+            "no_search_error": true,
+            "expected_lecture": true
+          },
+          "passed": true,
+          "search_errors": [],
+          "retrieved": [
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              2,
+              13
+            ],
+            [
+              2,
+              14
+            ],
+            [
+              2,
+              15
+            ],
+            [
+              2,
+              51
+            ],
+            [
+              2,
+              52
+            ],
+            [
+              2,
+              53
+            ],
+            [
+              2,
+              58
+            ],
+            [
+              2,
+              59
+            ],
+            [
+              2,
+              60
+            ],
+            [
+              2,
+              61
+            ]
+          ],
+          "searches": 1,
+          "requests": 2,
+          "input_tokens": 7083,
+          "output_tokens": 249,
+          "cost_usd": 0.0032316,
+          "latency_sec": 7.25,
+          "model_version": "gpt-4.1-mini-2025-04-14"
+        },
+        {
+          "id": "lec03-loop",
+          "checks": {
+            "citation": true,
+            "searched": true,
+            "no_search_error": true,
+            "expected_lecture": true
+          },
+          "passed": true,
+          "search_errors": [],
+          "retrieved": [
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              3,
+              17
+            ],
+            [
+              3,
+              18
+            ],
+            [
+              3,
+              19
+            ],
+            [
+              3,
+              20
+            ]
+          ],
+          "searches": 1,
+          "requests": 2,
+          "input_tokens": 4461,
+          "output_tokens": 312,
+          "cost_usd": 0.0022836,
+          "latency_sec": 6.53,
+          "model_version": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "name": "Day8_STEP2_出典の指示なし",
+      "run_id": "e3acddf9d7f5429dbae9b3df80ce7cb7",
+      "gate": "fail",
+      "parameters": {
+        "model": "gpt-4.1-mini-2025-04-14",
+        "instructions_sha": "f32448cc19fd",
+        "tools_sha": "01fc603c5558",
+        "index_sha": "2b05f14d601f",
+        "embedding_model": "text-embedding-3-small (768次元)",
+        "rag_top_k": "5",
+        "eval_set": "data/eval/lec08_regression.jsonl v1",
+        "eval_set_sha": "c30b872a05e2",
+        "judge": "ルール判定（LLM 採点なし）",
+        "git_commit": "e89ef01",
+        "git_dirty": "True",
+        "repeat": "1",
+        "model_version": "gpt-4.1-mini-2025-04-14"
+      },
+      "metrics": {
+        "pass_rate": 0.0,
+        "citation_rate": 0.0,
+        "expected_lecture_rate": 0.0,
+        "search_error_rate": 0.0,
+        "requests_per_question": 2.0,
+        "searches_per_question": 1.0,
+        "latency_sec": 6.473333333333334,
+        "latency_sec_median": 6.41,
+        "latency_sec_max": 7.12,
+        "input_tokens": 17283.0,
+        "output_tokens": 880.0,
+        "cost_usd": 0.0083212
+      },
+      "cases": [
+        {
+          "id": "lec01-5steps",
+          "checks": {
+            "citation": false,
+            "searched": true,
+            "no_search_error": true,
+            "expected_lecture": false
+          },
+          "passed": false,
+          "search_errors": [],
+          "retrieved": [
+            [
+              1,
+              33
+            ],
+            [
+              1,
+              34
+            ],
+            [
+              1,
+              35
+            ],
+            [
+              1,
+              51
+            ],
+            [
+              1,
+              52
+            ],
+            [
+              1,
+              53
+            ],
+            [
+              1,
+              54
+            ],
+            [
+              1,
+              55
+            ],
+            [
+              1,
+              56
+            ],
+            [
+              1,
+              57
+            ],
+            [
+              1,
+              62
+            ],
+            [
+              1,
+              63
+            ],
+            [
+              1,
+              64
+            ]
+          ],
+          "searches": 1,
+          "requests": 2,
+          "input_tokens": 5898,
+          "output_tokens": 267,
+          "cost_usd": 0.0027864,
+          "latency_sec": 6.41,
+          "model_version": "gpt-4.1-mini-2025-04-14"
+        },
+        {
+          "id": "lec02-lora",
+          "checks": {
+            "citation": false,
+            "searched": true,
+            "no_search_error": true,
+            "expected_lecture": false
+          },
+          "passed": false,
+          "search_errors": [],
+          "retrieved": [
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              2,
+              13
+            ],
+            [
+              2,
+              14
+            ],
+            [
+              2,
+              15
+            ],
+            [
+              2,
+              51
+            ],
+            [
+              2,
+              52
+            ],
+            [
+              2,
+              53
+            ],
+            [
+              2,
+              58
+            ],
+            [
+              2,
+              59
+            ],
+            [
+              2,
+              60
+            ],
+            [
+              2,
+              61
+            ]
+          ],
+          "searches": 1,
+          "requests": 2,
+          "input_tokens": 7004,
+          "output_tokens": 223,
+          "cost_usd": 0.0031584,
+          "latency_sec": 5.89,
+          "model_version": "gpt-4.1-mini-2025-04-14"
+        },
+        {
+          "id": "lec03-loop",
+          "checks": {
+            "citation": false,
+            "searched": true,
+            "no_search_error": true,
+            "expected_lecture": false
+          },
+          "passed": false,
+          "search_errors": [],
+          "retrieved": [
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              3,
+              17
+            ],
+            [
+              3,
+              18
+            ],
+            [
+              3,
+              19
+            ],
+            [
+              3,
+              20
+            ]
+          ],
+          "searches": 1,
+          "requests": 2,
+          "input_tokens": 4381,
+          "output_tokens": 390,
+          "cost_usd": 0.0023764,
+          "latency_sec": 7.12,
+          "model_version": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "name": "Day8_STEP3_復元",
+      "run_id": "07eb2fedcec54d1a90837af4c42d3639",
+      "gate": "pass",
+      "parameters": {
+        "model": "gpt-4.1-mini-2025-04-14",
+        "instructions_sha": "599a06f55743",
+        "tools_sha": "01fc603c5558",
+        "index_sha": "2b05f14d601f",
+        "embedding_model": "text-embedding-3-small (768次元)",
+        "rag_top_k": "5",
+        "eval_set": "data/eval/lec08_regression.jsonl v1",
+        "eval_set_sha": "c30b872a05e2",
+        "judge": "ルール判定（LLM 採点なし）",
+        "git_commit": "e89ef01",
+        "git_dirty": "False",
+        "repeat": "1",
+        "model_version": "gpt-4.1-mini-2025-04-14"
+      },
+      "metrics": {
+        "pass_rate": 1.0,
+        "citation_rate": 1.0,
+        "expected_lecture_rate": 1.0,
+        "search_error_rate": 0.0,
+        "requests_per_question": 2.0,
+        "searches_per_question": 1.0,
+        "latency_sec": 6.826666666666666,
+        "latency_sec_median": 7.45,
+        "latency_sec_max": 7.6,
+        "input_tokens": 17795.0,
+        "output_tokens": 928.0,
+        "cost_usd": 0.0086028
+      },
+      "cases": [
+        {
+          "id": "lec01-5steps",
+          "checks": {
+            "citation": true,
+            "searched": true,
+            "no_search_error": true,
+            "expected_lecture": true
+          },
+          "passed": true,
+          "search_errors": [],
+          "retrieved": [
+            [
+              1,
+              33
+            ],
+            [
+              1,
+              34
+            ],
+            [
+              1,
+              35
+            ],
+            [
+              1,
+              51
+            ],
+            [
+              1,
+              52
+            ],
+            [
+              1,
+              53
+            ],
+            [
+              1,
+              54
+            ],
+            [
+              1,
+              55
+            ],
+            [
+              1,
+              56
+            ],
+            [
+              1,
+              57
+            ],
+            [
+              1,
+              68
+            ],
+            [
+              1,
+              69
+            ],
+            [
+              1,
+              70
+            ]
+          ],
+          "searches": 1,
+          "requests": 2,
+          "input_tokens": 6251,
+          "output_tokens": 278,
+          "cost_usd": 0.0029452,
+          "latency_sec": 7.6,
+          "model_version": "gpt-4.1-mini-2025-04-14"
+        },
+        {
+          "id": "lec02-lora",
+          "checks": {
+            "citation": true,
+            "searched": true,
+            "no_search_error": true,
+            "expected_lecture": true
+          },
+          "passed": true,
+          "search_errors": [],
+          "retrieved": [
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              2,
+              13
+            ],
+            [
+              2,
+              14
+            ],
+            [
+              2,
+              15
+            ],
+            [
+              2,
+              51
+            ],
+            [
+              2,
+              52
+            ],
+            [
+              2,
+              53
+            ],
+            [
+              2,
+              58
+            ],
+            [
+              2,
+              59
+            ],
+            [
+              2,
+              60
+            ],
+            [
+              2,
+              61
+            ]
+          ],
+          "searches": 1,
+          "requests": 2,
+          "input_tokens": 7083,
+          "output_tokens": 222,
+          "cost_usd": 0.0031884,
+          "latency_sec": 5.43,
+          "model_version": "gpt-4.1-mini-2025-04-14"
+        },
+        {
+          "id": "lec03-loop",
+          "checks": {
+            "citation": true,
+            "searched": true,
+            "no_search_error": true,
+            "expected_lecture": true
+          },
+          "passed": true,
+          "search_errors": [],
+          "retrieved": [
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              3,
+              17
+            ],
+            [
+              3,
+              18
+            ],
+            [
+              3,
+              19
+            ],
+            [
+              3,
+              20
+            ]
+          ],
+          "searches": 1,
+          "requests": 2,
+          "input_tokens": 4461,
+          "output_tokens": 428,
+          "cost_usd": 0.0024692,
+          "latency_sec": 7.45,
+          "model_version": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "name": "Day8_基礎_予備モデル3回",
+      "run_id": "c23e63447cc042628aa21f90f3027ac8",
+      "gate": "pass",
+      "parameters": {
+        "model": "gpt-4.1-2025-04-14",
+        "instructions_sha": "599a06f55743",
+        "tools_sha": "01fc603c5558",
+        "index_sha": "2b05f14d601f",
+        "embedding_model": "text-embedding-3-small (768次元)",
+        "rag_top_k": "5",
+        "eval_set": "data/eval/lec08_regression.jsonl v1",
+        "eval_set_sha": "c30b872a05e2",
+        "judge": "ルール判定（LLM 採点なし）",
+        "git_commit": "e89ef01",
+        "git_dirty": "False",
+        "repeat": "3",
+        "model_version": "gpt-4.1-2025-04-14"
+      },
+      "metrics": {
+        "pass_rate": 1.0,
+        "citation_rate": 1.0,
+        "expected_lecture_rate": 1.0,
+        "search_error_rate": 0.0,
+        "requests_per_question": 2.0,
+        "searches_per_question": 1.0,
+        "latency_sec": 4.455555555555556,
+        "latency_sec_median": 4.5,
+        "latency_sec_max": 4.82,
+        "input_tokens": 55221.0,
+        "output_tokens": 3030.0,
+        "cost_usd": 0.126618,
+        "pass_rate_std": 0.0,
+        "citation_rate_std": 0.0
+      },
+      "cases": [
+        {
+          "id": "lec01-5steps",
+          "checks": {
+            "citation": true,
+            "searched": true,
+            "no_search_error": true,
+            "expected_lecture": true
+          },
+          "passed": true,
+          "search_errors": [],
+          "retrieved": [
+            [
+              1,
+              33
+            ],
+            [
+              1,
+              34
+            ],
+            [
+              1,
+              35
+            ],
+            [
+              1,
+              51
+            ],
+            [
+              1,
+              52
+            ],
+            [
+              1,
+              53
+            ],
+            [
+              1,
+              54
+            ],
+            [
+              1,
+              55
+            ],
+            [
+              1,
+              56
+            ],
+            [
+              1,
+              57
+            ],
+            [
+              1,
+              68
+            ],
+            [
+              1,
+              69
+            ],
+            [
+              1,
+              70
+            ]
+          ],
+          "searches": 1,
+          "requests": 2,
+          "input_tokens": 6251,
+          "output_tokens": 272,
+          "cost_usd": 0.014678,
+          "latency_sec": 4.79,
+          "model_version": "gpt-4.1-2025-04-14"
+        },
+        {
+          "id": "lec02-lora",
+          "checks": {
+            "citation": true,
+            "searched": true,
+            "no_search_error": true,
+            "expected_lecture": true
+          },
+          "passed": true,
+          "search_errors": [],
+          "retrieved": [
+            [
+              2,
+              10
+            ],
+            [
+              2,
+              11
+            ],
+            [
+              2,
+              12
+            ],
+            [
+              2,
+              50
+            ],
+            [
+              2,
+              51
+            ],
+            [
+              2,
+              52
+            ],
+            [
+              2,
+              53
+            ],
+            [
+              2,
+              58
+            ],
+            [
+              2,
+              59
+            ],
+            [
+              2,
+              60
+            ],
+            [
+              2,
+              61
+            ]
+          ],
+          "searches": 1,
+          "requests": 2,
+          "input_tokens": 6599,
+          "output_tokens": 310,
+          "cost_usd": 0.015678,
+          "latency_sec": 4.18,
+          "model_version": "gpt-4.1-2025-04-14"
+        },
+        {
+          "id": "lec03-loop",
+          "checks": {
+            "citation": true,
+            "searched": true,
+            "no_search_error": true,
+            "expected_lecture": true
+          },
+          "passed": true,
+          "search_errors": [],
+          "retrieved": [
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              17
+            ],
+            [
+              3,
+              18
+            ],
+            [
+              3,
+              19
+            ],
+            [
+              3,
+              20
+            ],
+            [
+              3,
+              58
+            ],
+            [
+              3,
+              59
+            ],
+            [
+              3,
+              60
+            ]
+          ],
+          "searches": 1,
+          "requests": 2,
+          "input_tokens": 5043,
+          "output_tokens": 355,
+          "cost_usd": 0.012926,
+          "latency_sec": 4.39,
+          "model_version": "gpt-4.1-2025-04-14"
+        },
+        {
+          "id": "lec01-5steps",
+          "checks": {
+            "citation": true,
+            "searched": true,
+            "no_search_error": true,
+            "expected_lecture": true
+          },
+          "passed": true,
+          "search_errors": [],
+          "retrieved": [
+            [
+              1,
+              33
+            ],
+            [
+              1,
+              34
+            ],
+            [
+              1,
+              35
+            ],
+            [
+              1,
+              51
+            ],
+            [
+              1,
+              52
+            ],
+            [
+              1,
+              53
+            ],
+            [
+              1,
+              54
+            ],
+            [
+              1,
+              55
+            ],
+            [
+              1,
+              56
+            ],
+            [
+              1,
+              57
+            ],
+            [
+              1,
+              68
+            ],
+            [
+              1,
+              69
+            ],
+            [
+              1,
+              70
+            ]
+          ],
+          "searches": 1,
+          "requests": 2,
+          "input_tokens": 6251,
+          "output_tokens": 275,
+          "cost_usd": 0.014702,
+          "latency_sec": 4.21,
+          "model_version": "gpt-4.1-2025-04-14"
+        },
+        {
+          "id": "lec02-lora",
+          "checks": {
+            "citation": true,
+            "searched": true,
+            "no_search_error": true,
+            "expected_lecture": true
+          },
+          "passed": true,
+          "search_errors": [],
+          "retrieved": [
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              2,
+              13
+            ],
+            [
+              2,
+              14
+            ],
+            [
+              2,
+              15
+            ],
+            [
+              2,
+              51
+            ],
+            [
+              2,
+              52
+            ],
+            [
+              2,
+              53
+            ],
+            [
+              2,
+              58
+            ],
+            [
+              2,
+              59
+            ],
+            [
+              2,
+              60
+            ],
+            [
+              2,
+              61
+            ]
+          ],
+          "searches": 1,
+          "requests": 2,
+          "input_tokens": 7087,
+          "output_tokens": 384,
+          "cost_usd": 0.017246,
+          "latency_sec": 4.57,
+          "model_version": "gpt-4.1-2025-04-14"
+        },
+        {
+          "id": "lec03-loop",
+          "checks": {
+            "citation": true,
+            "searched": true,
+            "no_search_error": true,
+            "expected_lecture": true
+          },
+          "passed": true,
+          "search_errors": [],
+          "retrieved": [
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              17
+            ],
+            [
+              3,
+              18
+            ],
+            [
+              3,
+              19
+            ],
+            [
+              3,
+              20
+            ],
+            [
+              3,
+              58
+            ],
+            [
+              3,
+              59
+            ],
+            [
+              3,
+              60
+            ]
+          ],
+          "searches": 1,
+          "requests": 2,
+          "input_tokens": 5043,
+          "output_tokens": 431,
+          "cost_usd": 0.013534,
+          "latency_sec": 4.82,
+          "model_version": "gpt-4.1-2025-04-14"
+        },
+        {
+          "id": "lec01-5steps",
+          "checks": {
+            "citation": true,
+            "searched": true,
+            "no_search_error": true,
+            "expected_lecture": true
+          },
+          "passed": true,
+          "search_errors": [],
+          "retrieved": [
+            [
+              1,
+              33
+            ],
+            [
+              1,
+              34
+            ],
+            [
+              1,
+              35
+            ],
+            [
+              1,
+              51
+            ],
+            [
+              1,
+              52
+            ],
+            [
+              1,
+              53
+            ],
+            [
+              1,
+              54
+            ],
+            [
+              1,
+              55
+            ],
+            [
+              1,
+              56
+            ],
+            [
+              1,
+              57
+            ],
+            [
+              1,
+              68
+            ],
+            [
+              1,
+              69
+            ],
+            [
+              1,
+              70
+            ]
+          ],
+          "searches": 1,
+          "requests": 2,
+          "input_tokens": 6251,
+          "output_tokens": 291,
+          "cost_usd": 0.006766,
+          "latency_sec": 4.06,
+          "model_version": "gpt-4.1-2025-04-14"
+        },
+        {
+          "id": "lec02-lora",
+          "checks": {
+            "citation": true,
+            "searched": true,
+            "no_search_error": true,
+            "expected_lecture": true
+          },
+          "passed": true,
+          "search_errors": [],
+          "retrieved": [
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              2,
+              13
+            ],
+            [
+              2,
+              14
+            ],
+            [
+              2,
+              15
+            ],
+            [
+              2,
+              51
+            ],
+            [
+              2,
+              52
+            ],
+            [
+              2,
+              53
+            ],
+            [
+              2,
+              58
+            ],
+            [
+              2,
+              59
+            ],
+            [
+              2,
+              60
+            ],
+            [
+              2,
+              61
+            ]
+          ],
+          "searches": 1,
+          "requests": 2,
+          "input_tokens": 7088,
+          "output_tokens": 350,
+          "cost_usd": 0.016976,
+          "latency_sec": 4.5,
+          "model_version": "gpt-4.1-2025-04-14"
+        },
+        {
+          "id": "lec03-loop",
+          "checks": {
+            "citation": true,
+            "searched": true,
+            "no_search_error": true,
+            "expected_lecture": true
+          },
+          "passed": true,
+          "search_errors": [],
+          "retrieved": [
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              17
+            ],
+            [
+              3,
+              18
+            ],
+            [
+              3,
+              19
+            ],
+            [
+              3,
+              20
+            ],
+            [
+              3,
+              53
+            ],
+            [
+              3,
+              54
+            ],
+            [
+              3,
+              55
+            ],
+            [
+              3,
+              58
+            ],
+            [
+              3,
+              59
+            ],
+            [
+              3,
+              60
+            ]
+          ],
+          "searches": 1,
+          "requests": 2,
+          "input_tokens": 5608,
+          "output_tokens": 362,
+          "cost_usd": 0.014112,
+          "latency_sec": 4.58,
+          "model_version": "gpt-4.1-2025-04-14"
+        }
+      ]
+    },
+    {
+      "name": "Day8_実装_出典ページ検査",
+      "run_id": "6f62781ba22b4ec7bd711149e98f2a95",
+      "gate": "pass",
+      "parameters": {
+        "model": "gpt-4.1-mini-2025-04-14",
+        "instructions_sha": "599a06f55743",
+        "tools_sha": "01fc603c5558",
+        "index_sha": "2b05f14d601f",
+        "embedding_model": "text-embedding-3-small (768次元)",
+        "rag_top_k": "5",
+        "eval_set": "data/eval/lec08_regression.jsonl v1",
+        "eval_set_sha": "c30b872a05e2",
+        "gate_config_sha": "883ccc907676",
+        "judge_sha": "7e187283cb01",
+        "judge": "ルール判定（LLM 採点なし）",
+        "git_commit": "e89ef01",
+        "git_dirty": "True",
+        "repeat": "1",
+        "model_version": "gpt-4.1-mini-2025-04-14"
+      },
+      "metrics": {
+        "pass_rate": 1.0,
+        "citation_rate": 1.0,
+        "expected_lecture_rate": 1.0,
+        "cited_pages_retrieved_rate": 1.0,
+        "search_error_rate": 0.0,
+        "requests_per_question": 2.0,
+        "searches_per_question": 1.0,
+        "latency_sec": 6.316666666666666,
+        "latency_sec_median": 6.26,
+        "latency_sec_max": 6.9,
+        "input_tokens": 17793.0,
+        "output_tokens": 794.0,
+        "cost_usd": 0.0083876
+      },
+      "cases": [
+        {
+          "id": "lec01-5steps",
+          "checks": {
+            "citation": true,
+            "searched": true,
+            "no_search_error": true,
+            "expected_lecture": true,
+            "cited_pages_retrieved": true
+          },
+          "passed": true,
+          "search_errors": [],
+          "retrieved": [
+            [
+              1,
+              33
+            ],
+            [
+              1,
+              34
+            ],
+            [
+              1,
+              35
+            ],
+            [
+              1,
+              51
+            ],
+            [
+              1,
+              52
+            ],
+            [
+              1,
+              53
+            ],
+            [
+              1,
+              54
+            ],
+            [
+              1,
+              55
+            ],
+            [
+              1,
+              56
+            ],
+            [
+              1,
+              57
+            ],
+            [
+              1,
+              68
+            ],
+            [
+              1,
+              69
+            ],
+            [
+              1,
+              70
+            ]
+          ],
+          "searches": 1,
+          "requests": 2,
+          "input_tokens": 6251,
+          "output_tokens": 312,
+          "cost_usd": 0.0029996,
+          "latency_sec": 6.9,
+          "model_version": "gpt-4.1-mini-2025-04-14"
+        },
+        {
+          "id": "lec02-lora",
+          "checks": {
+            "citation": true,
+            "searched": true,
+            "no_search_error": true,
+            "expected_lecture": true,
+            "cited_pages_retrieved": true
+          },
+          "passed": true,
+          "search_errors": [],
+          "retrieved": [
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              2,
+              13
+            ],
+            [
+              2,
+              14
+            ],
+            [
+              2,
+              15
+            ],
+            [
+              2,
+              51
+            ],
+            [
+              2,
+              52
+            ],
+            [
+              2,
+              53
+            ],
+            [
+              2,
+              58
+            ],
+            [
+              2,
+              59
+            ],
+            [
+              2,
+              60
+            ],
+            [
+              2,
+              61
+            ]
+          ],
+          "searches": 1,
+          "requests": 2,
+          "input_tokens": 7083,
+          "output_tokens": 202,
+          "cost_usd": 0.0031564,
+          "latency_sec": 5.79,
+          "model_version": "gpt-4.1-mini-2025-04-14"
+        },
+        {
+          "id": "lec03-loop",
+          "checks": {
+            "citation": true,
+            "searched": true,
+            "no_search_error": true,
+            "expected_lecture": true,
+            "cited_pages_retrieved": true
+          },
+          "passed": true,
+          "search_errors": [],
+          "retrieved": [
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              3,
+              17
+            ],
+            [
+              3,
+              18
+            ],
+            [
+              3,
+              19
+            ],
+            [
+              3,
+              20
+            ]
+          ],
+          "searches": 1,
+          "requests": 2,
+          "input_tokens": 4459,
+          "output_tokens": 280,
+          "cost_usd": 0.0022316,
+          "latency_sec": 6.26,
+          "model_version": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    }
+  ]
+}

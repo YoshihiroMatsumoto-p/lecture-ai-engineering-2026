@@ -34,7 +34,14 @@ EXPERIMENT = "lec08-gate"
 
 # 回答の中の出典「第N回・PDF p.N」。N（回）を取り出す
 CITATION = re.compile(r"第\s*(\d+)\s*回\s*[・･、,]?\s*PDF\s*p\.?\s*\d+")
-CHECK_NAMES = {"citation": "出典", "searched": "検索", "no_search_error": "検索エラーなし", "expected_lecture": "根拠の回"}
+# p.51, p.52 の列挙と、p.51-53 の範囲を同じ出典として読む。
+CITATION_PAGES = re.compile(
+    r"第\s*(?P<lecture>\d+)\s*回\s*[・･、,]?\s*PDF\s*p\.?\s*"
+    r"(?P<pages>\d+(?:\s*[-–〜～]\s*(?:p\.?\s*)?\d+)?"
+    r"(?:\s*[,、，]\s*(?:p\.?\s*)?\d+(?:\s*[-–〜～]\s*(?:p\.?\s*)?\d+)?)*)"
+)
+CHECK_NAMES = {"citation": "出典", "searched": "検索", "no_search_error": "検索エラーなし",
+               "expected_lecture": "根拠の回", "cited_pages_retrieved": "出典のページ"}
 
 # 答えを決めるもの（モデル・指示・参照データ・行動・物差し）と、run に記録する項目の対応
 CATEGORIES = {
@@ -42,7 +49,7 @@ CATEGORIES = {
     "指示": ["instructions_sha"],
     "参照データ": ["index_sha", "embedding_model", "rag_top_k"],
     "行動（ツール）": ["tools_sha"],
-    "物差し（評価セット）": ["eval_set", "eval_set_sha"],
+    "物差し（評価セット）": ["eval_set", "eval_set_sha", "gate_config_sha", "judge_sha"],
 }
 
 
@@ -121,6 +128,8 @@ def fingerprint(agent_module, config: dict) -> dict:
         "rag_top_k": app_config.RAG_TOP_K,
         "eval_set": f"{config['eval_set']} {config['eval_set_version']}",
         "eval_set_sha": sha((ROOT / config["eval_set"]).read_bytes()),
+        "gate_config_sha": sha(json.dumps(config, ensure_ascii=False, sort_keys=True)),
+        "judge_sha": sha(Path(__file__).read_bytes()),
         "judge": "ルール判定（LLM 採点なし）",
     }
 
@@ -151,6 +160,24 @@ def stage0(current: dict, baseline: dict | None) -> bool:
 
 
 # ---------------------------------------------------------------- 段階1
+def cited_pages_retrieved(answer: str, retrieved: set[tuple[int, int]]) -> bool:
+    """出典の各ページが、この質問の検索結果に含まれているかを判定する。"""
+    citations = list(CITATION_PAGES.finditer(answer))
+    if not citations:
+        return False  # 出典なしを、空集合だから合格とはしない
+    for citation in citations:
+        lecture = int(citation["lecture"])
+        for item in re.split(r"[,、，]", citation["pages"]):
+            numbers = [int(n) for n in re.findall(r"\d+", item)]
+            first, last = numbers[0], numbers[-1]
+            if first < 1 or last < first:
+                return False
+            # 範囲表記は、両端だけでなく間のページも確認する。
+            if not all((lecture, page) in retrieved for page in range(first, last + 1)):
+                return False
+    return True
+
+
 def check_answer(answer: str, called: list[str], search_errors: list[str], expect_lecture: int,
                  retrieved: set[tuple[int, int]]) -> dict:
     """ルールで判定する。どれも LLM を呼ばずに決まる。
@@ -158,12 +185,12 @@ def check_answer(answer: str, called: list[str], search_errors: list[str], expec
     retrieved は、検索で取得したページの (回, ページ) の集まり。例: {(2, 51), (2, 52)}
     """
     cited = {int(n) for n in CITATION.findall(answer)}
-    # TODO(第8回 宿題・実装): 回答に書いたページが retrieved に含まれるかを確かめるルールを足そう
     return {
         "citation": bool(cited),
         "searched": "search_materials" in called,
         "no_search_error": not search_errors,
         "expected_lecture": expect_lecture in cited,
+        "cited_pages_retrieved": cited_pages_retrieved(answer, retrieved),
     }
 
 
@@ -248,6 +275,7 @@ def summarize(rounds: list[list[dict]]) -> dict:
         "pass_rate": statistics.mean(r["passed"] for r in flat),
         "citation_rate": rate("citation"),
         "expected_lecture_rate": rate("expected_lecture"),
+        "cited_pages_retrieved_rate": rate("cited_pages_retrieved"),
         "search_error_rate": 1 - rate("no_search_error"),
         "requests_per_question": per_question("requests"),
         "searches_per_question": per_question("searches"),
