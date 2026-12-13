@@ -5,7 +5,13 @@ name: 品質ゲート
 
 on:
   pull_request:
+  push:
+    branches: [lec08-gate-test]
   workflow_dispatch:
+
+concurrency:
+  group: quality-gate-${{ github.event.pull_request.head.ref || github.ref_name }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
