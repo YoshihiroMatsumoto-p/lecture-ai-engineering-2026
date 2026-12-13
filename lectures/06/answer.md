@@ -28,25 +28,34 @@ OpenAI（gpt-4.1-mini-2025-04-14）で再実行した結果。
 
 ### メモ（重要）
 
-#### ツール・RAG・MCPの役割と流れ
+#### ツール、RAG、MCPのまとめ: 
+  - ツール実行: app/agent.py → tools.py (search_glossary, get_lecture_summaryなど） を呼ぶ
+    ※どれを呼ぶかは、エージェントがtoolsのDocstirngsに書いてある情報を元に決める
+    例：用語集読み込み: app/agent.py → tools.py (search_glossary） → data/glossary.json
+    例：講義要点： app/agent.py → tools.py (get_lecture_summary） → data/lectures/各回.md
 
-- **ツール実行**：`app/agent.py`から、`app/tools.py`の関数（`search_glossary`、`get_lecture_summary`など）を呼ぶ。どれを呼ぶかは、エージェント内のLLMが質問・Instructions・Docstring・引数などを基に決める。
-- **RAG**：`app/agent.py` → `app/tools.py`の`search_materials` → `app/retrieval.py`で検索語をベクトル化 → 検索DBから関連ページを取得 → LLMが取得した情報を根拠に回答する。
-- **MCP**：ツールなどを共通のルールで接続する仕組み。今回の用語集検索は、`app/mcp_agent.py` → MCPサーバー（`app/mcp_server.py`）→ `app/tools.py`の`search_glossary` → `data/glossary.json`。エージェントを別ファイルに分けることは必須ではない。
+  - RAG: app/agent.py → tools.py (search_materials) → app.retrievalが質問をベクトル化、その後ラグデータをベクトル検索
+    → .cache/rag/openai.sqlite3がベクトル化されたDB。実態は、rag_data配下のラグデータ。チャンクに区切ったもの、lectures.jsonなど
+    ※ツールを呼ぶのかは、エージェントが考えて決める
 
-現在の検索DBは`.cache/rag/openai.sqlite3`で、ページ単位の本文とベクトルを保持している。元の資料は`data/rag_data/lectures.json`で、現在の実装では検索結果の前後ページを追加するときにも読む。
+  - MCP: app/mcp_agent.py(本来的にはagent.pyでよいはずだが、今回はPGMを分けている)
+    → MCPサーバー(app/mcp_server.py) → app/tools.py (search_glossary） → glossary.json
 
-#### ツールの種類（抜粋）
+#### ※toolsの種類(抜粋):
+  - search_materials: （ツール→RAG）関連ページの本文・タイトル・ページ番号を返す
+  - search_glossary: （ツール、今回MCP化）用語集検索
+  - get_lecture_summary: （ツール、今回MCP化）講義の要点を返す。
 
-- `search_materials`：関連ページの本文・タイトル・ページ番号を返す。今回のRAGの入口。
-- `search_glossary`：`data/glossary.json`から用語を検索する。
-- `get_lecture_summary`：`data/lectures/各回.md`を読み、あらかじめ書かれた講義の要点を返す。
-
-#### MCPの接続方法（今回の構成）
-
-1. **自分で作ったサーバー**：`"command": "uv"`で用語集サーバーを手元で起動し、stdioで接続する。
-2. **公開されているサーバー**：`"command": "uvx"`でfetchサーバーを取得・起動し、手元でstdio接続する。
-3. **外部で動くサーバー**：`"url": "https://..."`を指定し、提供者のサーバー（例：AWS）にHTTPで接続する。
+#### MCPの接続、呼び出しの方法: 
+  1. 自分で作ったサーバー
+    - つなぎ方: cmmand: uv
+    - 環境: 自分のサーバー（今回だと用語集サーバー）
+  2. 公開されているサーバー
+    - つなぎ方: cmmand: uvx
+    - 環境: 自分のサーバー（fetchサーバー）
+  3. 外部で動くサーバー
+    - つなぎ方: url: "https://..."
+    - 環境: 提供者のサーバー（例：AWS）
 
 ## 宿題
 
